@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Belajar Bahasa Arab — Kelas 5</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FFF8F0;
+  --green: #2ECC71;
+  --green-dark: #27AE60;
+  --blue: #3498DB;
+  --blue-dark: #2980B9;
+  --yellow: #F1C40F;
+  --yellow-dark: #E67E22;
+  --red: #E74C3C;
+  --purple: #9B59B6;
+  --purple-dark: #8E44AD;
+  --pink: #FF6B9D;
+  --teal: #1ABC9C;
+  --card: #FFFFFF;
+  --shadow: 0 4px 20px rgba(0,0,0,0.12);
+  --radius: 20px;
+  --font-display: 'Fredoka One', cursive;
+  --font-body: 'Nunito', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ====== NAV ====== */
+nav {
+  background: linear-gradient(135deg, #6C3DE0 0%, #3498DB 100%);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 64px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 16px rgba(108,61,224,0.3);
+}
+
+.nav-logo { font-family: var(--font-display); color: #fff; font-size: 1.4rem; margin-right: auto; }
+.nav-logo span { color: #FFD700; }
+
+.nav-btn {
+  background: rgba(255,255,255,0.18);
+  border: none;
+  border-radius: 12px;
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: .8rem;
+  font-weight: 700;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: background .2s, transform .1s;
+  white-space: nowrap;
+}
+.nav-btn:hover { background: rgba(255,255,255,0.3); transform: translateY(-1px); }
+.nav-btn.active { background: #FFD700; color: #333; }
+
+/* ====== MAIN ====== */
+main { padding: 24px 20px 80px; max-width: 900px; margin: 0 auto; }
+
+.section { display: none; }
+.section.active { display: block; }
+
+/* ====== HOME ====== */
+.hero {
+  text-align: center;
+  padding: 40px 20px 20px;
+}
+.hero-emoji { font-size: 5rem; display: block; margin-bottom: 12px; animation: bounce 2s infinite; }
+@keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+
+.hero h1 { font-family: var(--font-display); font-size: 2.4rem; color: #6C3DE0; line-height: 1.2; }
+.hero p { color: #666; font-size: 1.05rem; margin-top: 8px; font-weight: 600; }
+
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.home-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 28px 20px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: transform .2s, box-shadow .2s;
+  border: 3px solid transparent;
+}
+.home-card:hover { transform: translateY(-5px); box-shadow: 0 8px 30px rgba(0,0,0,0.15); }
+.home-card .card-icon { font-size: 2.8rem; margin-bottom: 10px; display: block; }
+.home-card h3 { font-family: var(--font-display); font-size: 1.15rem; color: #333; }
+.home-card p { font-size: .8rem; color: #888; margin-top: 4px; font-weight: 600; }
+
+.home-card:nth-child(1) { border-color: #3498DB; background: linear-gradient(135deg,#EBF5FB,#fff); }
+.home-card:nth-child(2) { border-color: #2ECC71; background: linear-gradient(135deg,#EAFAF1,#fff); }
+.home-card:nth-child(3) { border-color: #F1C40F; background: linear-gradient(135deg,#FEF9E7,#fff); }
+.home-card:nth-child(4) { border-color: #E74C3C; background: linear-gradient(135deg,#FDEDEC,#fff); }
+.home-card:nth-child(5) { border-color: #9B59B6; background: linear-gradient(135deg,#F5EEF8,#fff); }
+.home-card:nth-child(6) { border-color: #FF6B9D; background: linear-gradient(135deg,#FFF0F5,#fff); }
+
+/* ====== SHARED HEADING ====== */
+.page-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.page-heading h2 { font-family: var(--font-display); font-size: 1.8rem; color: #333; }
+.page-heading .badge {
+  background: var(--purple);
+  color: #fff;
+  border-radius: 30px;
+  padding: 4px 14px;
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+/* ====== TAB PILLS ====== */
+.tab-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.tab-pill {
+  background: #E8E8E8;
+  border: none;
+  border-radius: 30px;
+  padding: 8px 20px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: .85rem;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+  color: #555;
+}
+.tab-pill.active { background: var(--purple); color: #fff; }
+
+/* ====== MATERI CARD ====== */
+.materi-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+}
+.materi-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--purple);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.kosakata-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.kosakata-item {
+  background: linear-gradient(135deg, #F0F4FF, #FFF);
+  border: 2px solid #D5D8FF;
+  border-radius: 14px;
+  padding: 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform .15s;
+}
+.kosakata-item:hover { transform: scale(1.04); }
+.kosakata-item .arab { font-size: 1.5rem; color: #333; direction: rtl; font-weight: 700; }
+.kosakata-item .latin { font-size: .75rem; color: #888; margin-top: 4px; font-weight: 600; }
+.kosakata-item .arti { font-size: .85rem; color: var(--purple); font-weight: 700; }
+
+.rule-box {
+  background: linear-gradient(135deg, #EBF5FF, #F5EEFF);
+  border-left: 5px solid var(--blue);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin: 12px 0;
+}
+.rule-box .arab-big { font-size: 2rem; color: #333; direction: rtl; font-weight: 700; display: block; text-align: center; margin-bottom: 6px; }
+.rule-box .label { font-weight: 800; color: var(--blue-dark); font-size: .9rem; }
+.rule-box p { color: #555; font-size: .9rem; margin-top: 4px; }
+
+.example-box {
+  background: #FFFBE6;
+  border: 2px dashed #F1C40F;
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin: 10px 0;
+}
+.example-box .q { font-size: 1.3rem; direction: rtl; color: #E67E22; font-weight: 700; }
+.example-box .a { font-size: 1.2rem; direction: rtl; color: var(--green-dark); font-weight: 700; margin-top: 6px; }
+.example-box .tr { font-size: .85rem; color: #888; font-weight: 600; }
+
+/* ====== KUIS ====== */
+.quiz-wrap { max-width: 700px; margin: 0 auto; }
+
+.quiz-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.progress-bar {
+  flex: 1;
+  height: 12px;
+  background: #E0E0E0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--purple), var(--blue));
+  border-radius: 10px;
+  transition: width .4s;
+}
+.progress-text { font-weight: 800; color: #555; font-size: .9rem; white-space: nowrap; }
+
+.score-badge {
+  background: linear-gradient(135deg, #FFD700, #FF8C00);
+  color: #fff;
+  border-radius: 30px;
+  padding: 6px 16px;
+  font-weight: 800;
+  font-size: .9rem;
+}
+
+.quiz-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  box-shadow: var(--shadow);
+}
+.quiz-question-number { font-size: .8rem; color: #aaa; font-weight: 700; margin-bottom: 8px; }
+.quiz-question { font-size: 1.15rem; font-weight: 800; color: #333; line-height: 1.5; margin-bottom: 6px; }
+.quiz-arab { font-size: 2rem; direction: rtl; color: var(--purple); font-weight: 700; text-align: center; margin: 16px 0; background: #F5EEFF; border-radius: 14px; padding: 14px; }
+
+.quiz-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 18px;
+}
+.quiz-opt {
+  background: #F0F0F0;
+  border: 3px solid transparent;
+  border-radius: 14px;
+  padding: 14px 16px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: .95rem;
+  cursor: pointer;
+  transition: all .2s;
+  text-align: left;
+  color: #333;
+}
+.quiz-opt:hover:not(:disabled) { border-color: var(--purple); background: #F5EEFF; }
+.quiz-opt.correct { background: #D5F5E3; border-color: var(--green); color: var(--green-dark); }
+.quiz-opt.wrong { background: #FDEDEC; border-color: var(--red); color: var(--red); }
+.quiz-opt:disabled { cursor: default; }
+
+.quiz-feedback {
+  margin-top: 16px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 1rem;
+  display: none;
+}
+.quiz-feedback.show { display: block; }
+.quiz-feedback.correct { background: #D5F5E3; color: #1E8449; }
+.quiz-feedback.wrong { background: #FDEDEC; color: #C0392B; }
+
+.btn-next {
+  margin-top: 20px;
+  background: linear-gradient(135deg, var(--purple), var(--blue));
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  padding: 14px 32px;
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 1rem;
+  cursor: pointer;
+  display: none;
+  transition: transform .15s;
+}
+.btn-next:hover { transform: translateY(-2px); }
+.btn-next.show { display: inline-block; }
+
+/* ====== RESULT ====== */
+.result-screen {
+  text-align: center;
+  padding: 40px 20px;
+  display: none;
+}
+.result-screen.show { display: block; }
+.result-emoji { font-size: 5rem; display: block; margin-bottom: 16px; }
+.result-screen h2 { font-family: var(--font-display); font-size: 2.2rem; color: #333; }
+.result-score { font-family: var(--font-display); font-size: 4rem; color: var(--purple); }
+.result-screen p { color: #777; font-size: 1rem; margin-top: 8px; }
+
+.btn-restart {
+  margin-top: 24px;
+  background: linear-gradient(135deg, #F1C40F, #E67E22);
+  color: #fff;
+  border: none;
+  border-radius: 16px;
+  padding: 14px 36px;
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: transform .15s;
+}
+.btn-restart:hover { transform: translateY(-2px); }
+
+/* ====== GAME TEBAK ====== */
+.tebak-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+.tebak-card {
+  background: var(--card);
+  border-radius: 18px;
+  padding: 20px 12px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: transform .2s, box-shadow .2s;
+  border: 3px solid transparent;
+}
+.tebak-card:hover { transform: scale(1.05); box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+.tebak-card .tebak-icon { font-size: 3rem; display: block; margin-bottom: 8px; }
+.tebak-card .tebak-arab { font-size: 1.3rem; direction: rtl; color: #333; font-weight: 700; }
+.tebak-card .tebak-arti { font-size: .8rem; color: #aaa; font-weight: 700; opacity: 0; transition: opacity .3s; }
+.tebak-card:hover .tebak-arti { opacity: 1; }
+.tebak-card.correct { border-color: var(--green); background: #D5F5E3; }
+
+/* ====== MEMORY MATCH ====== */
+.memory-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.memory-stats {
+  display: flex;
+  gap: 12px;
+}
+.mem-stat {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 8px 16px;
+  font-weight: 800;
+  color: #555;
+  box-shadow: var(--shadow);
+  font-size: .9rem;
+}
+.mem-stat span { color: var(--purple); }
+
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.mem-card {
+  aspect-ratio: 1;
+  perspective: 600px;
+  cursor: pointer;
+}
+.mem-card-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform .4s;
+  border-radius: 14px;
+}
+.mem-card.flipped .mem-card-inner { transform: rotateY(180deg); }
+.mem-card.matched .mem-card-inner { transform: rotateY(180deg); }
+.mem-card.matched .mem-back { background: linear-gradient(135deg,#D5F5E3,#ABEBC6); border-color: var(--green); }
+
+.mem-front, .mem-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+.mem-front {
+  background: linear-gradient(135deg, #6C3DE0, #3498DB);
+  color: #fff;
+  font-size: 1.6rem;
+}
+.mem-back {
+  background: linear-gradient(135deg, #FFF0FF, #FFF);
+  transform: rotateY(180deg);
+  border: 2px solid #E0D0FF;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px;
+}
+.mem-back .mem-arab { font-size: 1.1rem; direction: rtl; color: #333; }
+.mem-back .mem-arti { font-size: .7rem; color: var(--purple); }
+
+/* ====== PERCAKAPAN ====== */
+.percakapan-scenarios {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.scenario-btn {
+  background: var(--card);
+  border: 3px solid #E0E0E0;
+  border-radius: 16px;
+  padding: 18px 16px;
+  cursor: pointer;
+  text-align: left;
+  transition: all .2s;
+  font-family: var(--font-body);
+}
+.scenario-btn:hover, .scenario-btn.active { border-color: var(--blue); background: #EBF5FF; }
+.scenario-btn .sc-icon { font-size: 2rem; display: block; margin-bottom: 6px; }
+.scenario-btn .sc-title { font-weight: 800; color: #333; font-size: .95rem; }
+.scenario-btn .sc-desc { font-size: .78rem; color: #888; margin-top: 3px; }
+
+.chat-box {
+  background: linear-gradient(180deg, #EBF5FF 0%, #F5EEFF 100%);
+  border-radius: var(--radius);
+  padding: 20px;
+  min-height: 280px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chat-msg {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+.chat-msg.user { flex-direction: row-reverse; }
+
+.chat-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+.chat-avatar.robot { background: linear-gradient(135deg,#6C3DE0,#3498DB); }
+.chat-avatar.user-av { background: linear-gradient(135deg,#F1C40F,#E67E22); }
+
+.chat-bubble {
+  background: #fff;
+  border-radius: 16px 16px 16px 4px;
+  padding: 12px 16px;
+  max-width: 75%;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.chat-msg.user .chat-bubble { border-radius: 16px 16px 4px 16px; background: #6C3DE0; color: #fff; }
+
+.chat-bubble .bubble-arab { font-size: 1.3rem; direction: rtl; font-weight: 700; }
+.chat-bubble .bubble-latin { font-size: .78rem; color: #aaa; margin-top: 3px; }
+.chat-msg.user .chat-bubble .bubble-latin { color: rgba(255,255,255,0.7); }
+
+.chat-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.chat-option {
+  background: #fff;
+  border: 2px solid var(--blue);
+  border-radius: 20px;
+  padding: 10px 18px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: .88rem;
+  cursor: pointer;
+  color: var(--blue-dark);
+  transition: all .2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.chat-option:hover { background: var(--blue); color: #fff; }
+.chat-option .opt-arab { font-size: 1.1rem; direction: rtl; font-weight: 700; }
+.chat-option .opt-arti { font-size: .72rem; opacity: .75; }
+
+.chat-msg.loading .chat-bubble { color: #aaa; font-style: italic; }
+
+/* ====== ANGKA GAME ====== */
+.angka-display {
+  background: linear-gradient(135deg, #6C3DE0, #3498DB);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 32px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+.angka-number { font-family: var(--font-display); font-size: 5rem; }
+.angka-prompt { font-size: 1rem; opacity: .85; margin-top: 4px; font-weight: 700; }
+
+.angka-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.angka-opt {
+  background: var(--card);
+  border: 3px solid #E0E0E0;
+  border-radius: 16px;
+  padding: 16px;
+  text-align: center;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-weight: 700;
+  transition: all .2s;
+}
+.angka-opt .opt-arab { font-size: 1.6rem; direction: rtl; color: #333; display: block; }
+.angka-opt .opt-latin { font-size: .8rem; color: #999; }
+.angka-opt:hover:not(:disabled) { border-color: var(--yellow); background: #FFFBE6; }
+.angka-opt.correct { border-color: var(--green); background: #D5F5E3; }
+.angka-opt.wrong { border-color: var(--red); background: #FDEDEC; }
+.angka-opt:disabled { cursor: default; }
+
+/* ====== MISC ====== */
+.divider { height: 2px; background: linear-gradient(90deg,transparent,#E0D0FF,transparent); margin: 20px 0; }
+
+.btn-start-quiz {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  margin: 20px auto 0;
+  background: linear-gradient(135deg, #F1C40F, #E67E22);
+  color: #fff;
+  border: none;
+  border-radius: 16px;
+  padding: 16px;
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: transform .15s, box-shadow .15s;
+  box-shadow: 0 4px 16px rgba(241,196,15,0.4);
+}
+.btn-start-quiz:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(241,196,15,0.5); }
+
+.stars { color: #FFD700; font-size: 1.2rem; }
+
+/* responsive */
+@media(max-width:500px) {
+  .quiz-options { grid-template-columns: 1fr; }
+  .memory-grid { grid-template-columns: repeat(4,1fr); gap: 6px; }
+  .angka-options { grid-template-columns: 1fr 1fr; }
+  nav { gap: 6px; padding: 0 12px; }
+  .nav-btn { padding: 6px 10px; font-size: .75rem; }
+  .nav-logo { font-size: 1.1rem; }
+}
+
+.confetti-msg {
+  text-align: center;
+  font-size: 2rem;
+  animation: pop .4s ease;
+}
+@keyframes pop { 0% { transform: scale(0); } 70% { transform: scale(1.2); } 100% { transform: scale(1); } }
+
+.select-group {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.select-pill {
+  background: #E8E8E8;
+  border: none;
+  border-radius: 30px;
+  padding: 7px 18px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: .85rem;
+  cursor: pointer;
+  color: #555;
+  transition: all .2s;
+}
+.select-pill:hover { background: #D0D0FF; color: #333; }
+.select-pill.active { background: var(--blue); color: #fff; }
+
+.jam-display {
+  background: linear-gradient(135deg, #1ABC9C, #2ECC71);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 28px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+.jam-clock { font-size: 4rem; }
+.jam-arab { font-size: 1.8rem; direction: rtl; font-weight: 700; margin: 10px 0; }
+.jam-prompt { font-size: .95rem; opacity: .85; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">🌙 Arab<span>Kelas5</span></div>
+  <button class="nav-btn active" onclick="showSection('home')">🏠 Home</button>
+  <button class="nav-btn" onclick="showSection('materi')">📚 Materi</button>
+  <button class="nav-btn" onclick="showSection('kuis')">🎯 Kuis</button>
+  <button class="nav-btn" onclick="showSection('game')">🎮 Game</button>
+  <button class="nav-btn" onclick="showSection('percakapan')">💬 Bicara</button>
+</nav>
+
+<main>
+
+<!-- ====== HOME ====== -->
+<section id="home" class="section active">
+  <div class="hero">
+    <span class="hero-emoji">🌙</span>
+    <h1>Belajar Bahasa Arab<br>Kelas 5 SD</h1>
+    <p>Semester 1 & 2 — Ayo belajar sambil bermain! 🎉</p>
+  </div>
+  <div class="home-grid">
+    <div class="home-card" onclick="showSection('materi');setTab('mat','sem1bab1')">
+      <span class="card-icon">📚</span>
+      <h3>Materi</h3>
+      <p>Kosakata & Kaidah Lengkap</p>
+    </div>
+    <div class="home-card" onclick="showSection('kuis');startKuis('mix')">
+      <span class="card-icon">🎯</span>
+      <h3>Kuis Pilihan Ganda</h3>
+      <p>Uji pemahamanmu!</p>
+    </div>
+    <div class="home-card" onclick="showSection('game');showGame('tebak')">
+      <span class="card-icon">🔤</span>
+      <h3>Tebak Gambar</h3>
+      <p>Tebak arti dari ikon</p>
+    </div>
+    <div class="home-card" onclick="showSection('game');showGame('angka')">
+      <span class="card-icon">🔢</span>
+      <h3>Game Angka</h3>
+      <p>Hafal angka 1–20!</p>
+    </div>
+    <div class="home-card" onclick="showSection('game');showGame('memory')">
+      <span class="card-icon">🃏</span>
+      <h3>Memory Match</h3>
+      <p>Cocokkan kartu Arab!</p>
+    </div>
+    <div class="home-card" onclick="showSection('percakapan')">
+      <span class="card-icon">💬</span>
+      <h3>Latihan Percakapan</h3>
+      <p>Simulasi dialog Arab</p>
+    </div>
+  </div>
+</section>
+
+<!-- ====== MATERI ====== -->
+<section id="materi" class="section">
+  <div class="page-heading">
+    <span style="font-size:1.8rem">📚</span>
+    <h2>Materi Belajar</h2>
+  </div>
+
+  <div class="tab-pills">
+    <button class="tab-pill active" id="mat-sem1bab1" onclick="setTab('mat','sem1bab1')">Sem.1 Bab 1</button>
+    <button class="tab-pill" id="mat-sem1bab2" onclick="setTab('mat','sem1bab2')">Sem.1 Bab 2</button>
+    <button class="tab-pill" id="mat-sem1bab3" onclick="setTab('mat','sem1bab3')">Sem.1 Bab 3</button>
+    <button class="tab-pill" id="mat-sem2bab1" onclick="setTab('mat','sem2bab1')">Sem.2 Bab 1</button>
+    <button class="tab-pill" id="mat-sem2bab2" onclick="setTab('mat','sem2bab2')">Sem.2 Bab 2</button>
+  </div>
+
+  <!-- SEM1 BAB1 -->
+  <div id="mat-content-sem1bab1">
+    <div class="materi-card">
+      <h3>🏫 Tema: Lingkungan Sekolah</h3>
+      <p style="color:#777;font-size:.9rem;margin-bottom:12px">Kosakata lingkungan sekolah — klik kartu untuk mendengar!</p>
+      <div class="kosakata-grid" id="kosakata-sekolah"></div>
+    </div>
+    <div class="materi-card">
+      <h3>📌 Isim Isyarah (Kata Tunjuk)</h3>
+      <div class="rule-box">
+        <span class="label">Di sini (dekat):</span>
+        <span class="arab-big">هُنَا</span>
+        <p>Digunakan untuk benda/orang yang <strong>dekat</strong> dari pembicara</p>
+      </div>
+      <div class="rule-box" style="border-left-color:var(--purple)">
+        <span class="label">Di sana (jauh):</span>
+        <span class="arab-big">هُنَاكَ</span>
+        <p>Digunakan untuk benda/orang yang <strong>jauh</strong> dari pembicara</p>
+      </div>
+      <div class="divider"></div>
+      <h3>❓ Kalimat Tanya + Isim Isyarah</h3>
+      <div class="rule-box" style="border-left-color:var(--yellow-dark)">
+        <span class="label">مَا = APA</span>
+        <p>Digunakan untuk menanyakan <strong>benda</strong>, bukan orang</p>
+      </div>
+      <div class="example-box">
+        <div class="q">مَا هُنَا؟</div>
+        <div class="tr">Apa yang ada di sini?</div>
+        <div class="a">هُنَا مَكْتَبَة</div>
+        <div class="tr">Di sini ada perpustakaan</div>
+      </div>
+      <div class="example-box">
+        <div class="q">مَا هُنَاكَ؟</div>
+        <div class="tr">Apa yang ada di sana?</div>
+        <div class="a">هُنَاكَ مَلْعَب</div>
+        <div class="tr">Di sana ada lapangan</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEM1 BAB2 -->
+  <div id="mat-content-sem1bab2" style="display:none">
+    <div class="materi-card">
+      <h3>👷 Tema: Profesi</h3>
+      <div class="kosakata-grid" id="kosakata-profesi"></div>
+    </div>
+    <div class="materi-card">
+      <h3>📌 Dhamir Munfasil (Kata Ganti Orang)</h3>
+      <div id="dhamir-grid" class="kosakata-grid"></div>
+      <div class="divider"></div>
+      <h3>❓ Kata Tanya مَنْ = Siapa?</h3>
+      <div class="rule-box" style="border-left-color:var(--pink)">
+        <p>Digunakan untuk menanyakan <strong>orang</strong>, bukan benda atau tempat</p>
+      </div>
+      <div class="example-box">
+        <div class="q">مَنْ أَنْتَ؟</div>
+        <div class="tr">Siapa kamu? (lk)</div>
+        <div class="a">أَنَا تِلْمِيذ</div>
+        <div class="tr">Saya seorang siswa</div>
+      </div>
+      <div class="example-box">
+        <div class="q">مَنْ هِيَ؟</div>
+        <div class="tr">Siapa dia? (pr)</div>
+        <div class="a">هِيَ مُدَرِّسَة</div>
+        <div class="tr">Dia seorang guru perempuan</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEM1 BAB3 -->
+  <div id="mat-content-sem1bab3" style="display:none">
+    <div class="materi-card">
+      <h3>📌 Kata Tanya هَلْ = Apakah?</h3>
+      <div class="rule-box" style="border-left-color:var(--teal)">
+        <span class="label">هَلْ digunakan untuk pertanyaan YA / TIDAK</span>
+        <p style="margin-top:8px">✅ Jawaban: <strong>نَعَمْ</strong> (Ya) atau <strong>لَا</strong> (Tidak)</p>
+      </div>
+      <div class="rule-box">
+        <span class="label">Pola:</span>
+        <span class="arab-big" style="font-size:1.4rem">هَلْ + ضمير + اسم ؟</span>
+      </div>
+      <div class="example-box">
+        <div class="q">هَلْ هُوَ مُدَرِّس؟</div>
+        <div class="tr">Apakah dia seorang guru?</div>
+        <div class="a">نَعَمْ، هُوَ مُدَرِّس</div>
+        <div class="tr">Ya, dia seorang guru</div>
+      </div>
+      <div class="example-box">
+        <div class="q">هَلْ هِيَ طَبِيبَة؟</div>
+        <div class="tr">Apakah dia seorang dokter perempuan?</div>
+        <div class="a">لَا، هِيَ مُدَرِّسَة</div>
+        <div class="tr">Tidak, dia seorang guru perempuan</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEM2 BAB1 -->
+  <div id="mat-content-sem2bab1" style="display:none">
+    <div class="materi-card">
+      <h3>🏠 Tema: Letak Benda (Zharful Makān)</h3>
+      <div class="kosakata-grid" id="kosakata-rumah"></div>
+    </div>
+    <div class="materi-card">
+      <h3>📌 Keterangan Tempat (Zharful Makān)</h3>
+      <div id="zarfgrid" class="kosakata-grid"></div>
+      <div class="divider"></div>
+      <h3>❓ Kata Tanya أَيْنَ = Di mana?</h3>
+      <div class="example-box">
+        <div class="q">أَيْنَ الْكِتَاب؟</div>
+        <div class="tr">Di mana buku?</div>
+        <div class="a">الْكِتَابُ عَلَى الْمَكْتَب</div>
+        <div class="tr">Buku di atas meja</div>
+      </div>
+      <div class="example-box">
+        <div class="q">أَيْنَ الْقَلَم؟</div>
+        <div class="tr">Di mana pena?</div>
+        <div class="a">الْقَلَمُ فِي الْحَقِيبَة</div>
+        <div class="tr">Pena di dalam tas</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEM2 BAB2 -->
+  <div id="mat-content-sem2bab2" style="display:none">
+    <div class="materi-card">
+      <h3>⏰ Tema: Waktu / Jam (السَّاعَة)</h3>
+      <p style="color:#777;margin-bottom:14px;font-size:.9rem">Cara membaca dan menanyakan waktu dalam bahasa Arab</p>
+      <div class="kosakata-grid" id="kosakata-jam"></div>
+    </div>
+    <div class="materi-card">
+      <h3>📌 Kaidah Waktu</h3>
+      <div class="rule-box" style="border-left-color:var(--teal)">
+        <span class="label">Menanyakan jam sekarang:</span>
+        <span class="arab-big">كَمِ السَّاعَةُ الآن؟</span>
+        <p>Jam berapa sekarang?</p>
+      </div>
+      <div class="example-box">
+        <div class="q">كَمِ السَّاعَةُ الآن؟</div>
+        <div class="tr">Jam berapa sekarang?</div>
+        <div class="a">الآن السَّاعَةُ الثَّالِثَةُ تَمَامًا</div>
+        <div class="tr">Sekarang jam tiga tepat</div>
+      </div>
+      <div class="divider"></div>
+      <table style="width:100%;border-collapse:collapse;font-size:.88rem">
+        <thead>
+          <tr style="background:#F5EEFF">
+            <th style="padding:8px;text-align:left;border-radius:8px 0 0 0">Pola</th>
+            <th style="padding:8px;text-align:left">Contoh</th>
+            <th style="padding:8px;text-align:left;border-radius:0 8px 0 0">Arti</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td style="padding:8px">Tepat</td><td style="padding:8px;direction:rtl">السَّاعَةُ الثَّامِنَةُ تَمَامًا</td><td style="padding:8px">Jam 8 tepat</td></tr>
+          <tr style="background:#F9F9F9"><td style="padding:8px">Lewat menit</td><td style="padding:8px;direction:rtl">السَّاعَةُ الخَامِسَةُ وَعَشْرُ دَقَائِق</td><td style="padding:8px">Jam 5 lewat 10 menit</td></tr>
+          <tr><td style="padding:8px">Lewat seperempat</td><td style="padding:8px;direction:rtl">السَّاعَةُ السَّابِعَةُ وَالرُّبُع</td><td style="padding:8px">Jam 7 lewat seperempat</td></tr>
+          <tr style="background:#F9F9F9"><td style="padding:8px">Lewat setengah</td><td style="padding:8px;direction:rtl">السَّاعَةُ التَّاسِعَةُ وَالنِّصْف</td><td style="padding:8px">Jam 9 lewat setengah</td></tr>
+          <tr><td style="padding:8px">Kurang menit</td><td style="padding:8px;direction:rtl">السَّاعَةُ العَاشِرَةُ إِلَّا خَمْسَ دَقَائِق</td><td style="padding:8px">Jam 10 kurang 5 menit</td></tr>
+          <tr style="background:#F9F9F9"><td style="padding:8px">Kurang seperempat</td><td style="padding:8px;direction:rtl">السَّاعَةُ الثَّامِنَةُ إِلَّا الرُّبُع</td><td style="padding:8px">Jam 8 kurang seperempat</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ====== KUIS ====== -->
+<section id="kuis" class="section">
+  <div class="page-heading">
+    <span style="font-size:1.8rem">🎯</span>
+    <h2>Kuis Pilihan Ganda</h2>
+  </div>
+
+  <div class="select-group">
+    <button class="select-pill active" id="kuis-mix" onclick="setKuisType('mix')">🌟 Semua Bab</button>
+    <button class="select-pill" id="kuis-isyarah" onclick="setKuisType('isyarah')">Bab 1 — Isim Isyarah</button>
+    <button class="select-pill" id="kuis-dhamir" onclick="setKuisType('dhamir')">Bab 2 — Dhamir</button>
+    <button class="select-pill" id="kuis-hal" onclick="setKuisType('hal')">Bab 3 — هَلْ</button>
+    <button class="select-pill" id="kuis-zarf" onclick="setKuisType('zarf')">Sem2 B1 — Zarf</button>
+    <button class="select-pill" id="kuis-jam" onclick="setKuisType('jam')">Sem2 B2 — Jam</button>
+  </div>
+
+  <div class="quiz-wrap">
+    <div id="kuis-start">
+      <div class="materi-card" style="text-align:center;padding:40px">
+        <span style="font-size:3.5rem">🎯</span>
+        <h3 style="font-family:var(--font-display);font-size:1.5rem;margin:12px 0;color:#333">Siap Mulai Kuis?</h3>
+        <p style="color:#888;font-size:.9rem">10 soal pilihan ganda dari materi yang dipilih</p>
+        <button class="btn-start-quiz" onclick="startKuisGame()">Mulai Kuis ▶</button>
+      </div>
+    </div>
+
+    <div id="kuis-playing" style="display:none">
+      <div class="quiz-progress">
+        <div class="progress-bar"><div class="progress-fill" id="kuis-progfill" style="width:0%"></div></div>
+        <div class="progress-text" id="kuis-progtext">0/10</div>
+        <div class="score-badge">⭐ <span id="kuis-score">0</span></div>
+      </div>
+      <div class="quiz-card">
+        <div class="quiz-question-number" id="kuis-qnum"></div>
+        <div class="quiz-question" id="kuis-question"></div>
+        <div class="quiz-arab" id="kuis-arab" style="display:none"></div>
+        <div class="quiz-options" id="kuis-options"></div>
+        <div class="quiz-feedback" id="kuis-feedback"></div>
+        <button class="btn-next" id="kuis-next" onclick="nextKuisQ()">Lanjut →</button>
+      </div>
+    </div>
+
+    <div class="result-screen" id="kuis-result">
+      <span class="result-emoji" id="res-emoji">🏆</span>
+      <h2>Selesai!</h2>
+      <div class="result-score"><span id="res-score">0</span>/10</div>
+      <p id="res-msg"></p>
+      <div class="stars" id="res-stars"></div>
+      <button class="btn-restart" onclick="restartKuis()">🔄 Coba Lagi</button>
+    </div>
+  </div>
+</section>
+
+<!-- ====== GAME ====== -->
+<section id="game" class="section">
+  <div class="page-heading">
+    <span style="font-size:1.8rem">🎮</span>
+    <h2>Game Seru</h2>
+  </div>
+
+  <div class="tab-pills">
+    <button class="tab-pill active" id="game-tebak" onclick="showGame('tebak')">🔤 Tebak Gambar</button>
+    <button class="tab-pill" id="game-angka" onclick="showGame('angka')">🔢 Game Angka</button>
+    <button class="tab-pill" id="game-memory" onclick="showGame('memory')">🃏 Memory Match</button>
+  </div>
+
+  <!-- TEBAK GAMBAR -->
+  <div id="game-content-tebak">
+    <p style="color:#777;font-size:.9rem;margin-bottom:16px">Cocokkan icon dengan kata Arabnya! Klik kartu untuk melihat artinya 👇</p>
+    <div class="tebak-grid" id="tebak-grid"></div>
+    <div style="margin-top:20px;text-align:center">
+      <button class="btn-restart" style="background:linear-gradient(135deg,var(--blue),var(--purple))" onclick="buildTebakGrid()">🔀 Acak Ulang</button>
+    </div>
+  </div>
+
+  <!-- GAME ANGKA -->
+  <div id="game-content-angka" style="display:none">
+    <div class="angka-display">
+      <div class="angka-number" id="angka-num">1</div>
+      <div class="angka-prompt">Pilih angka Arab yang benar!</div>
+    </div>
+    <div class="angka-options" id="angka-options"></div>
+    <div class="quiz-feedback" id="angka-feedback" style="margin-top:16px"></div>
+    <div style="text-align:center;margin-top:16px">
+      <div class="score-badge" style="display:inline-block">⭐ Skor: <span id="angka-score">0</span> | Soal: <span id="angka-soal">1</span>/10</div>
+    </div>
+  </div>
+
+  <!-- MEMORY MATCH -->
+  <div id="game-content-memory" style="display:none">
+    <div class="memory-header">
+      <div class="memory-stats">
+        <div class="mem-stat">Langkah: <span id="mem-moves">0</span></div>
+        <div class="mem-stat">Pasangan: <span id="mem-pairs">0</span>/6</div>
+      </div>
+      <button class="btn-restart" style="font-size:.85rem;padding:10px 20px" onclick="buildMemoryGrid()">🔄 Ulang</button>
+    </div>
+    <div class="memory-grid" id="memory-grid"></div>
+    <div class="result-screen" id="mem-result" style="padding:20px">
+      <span class="result-emoji">🏆</span>
+      <h2>Hebat!</h2>
+      <p id="mem-result-msg"></p>
+      <button class="btn-restart" onclick="buildMemoryGrid()">Mainkan Lagi</button>
+    </div>
+  </div>
+</section>
+
+<!-- ====== PERCAKAPAN ====== -->
+<section id="percakapan" class="section">
+  <div class="page-heading">
+    <span style="font-size:1.8rem">💬</span>
+    <h2>Latihan Percakapan</h2>
+  </div>
+
+  <div class="percakapan-scenarios">
+    <button class="scenario-btn active" id="sc-sekolah" onclick="setScenario('sekolah')">
+      <span class="sc-icon">🏫</span>
+      <div class="sc-title">Di Sekolah</div>
+      <div class="sc-desc">Isim Isyarah + مَا</div>
+    </button>
+    <button class="scenario-btn" id="sc-profesi" onclick="setScenario('profesi')">
+      <span class="sc-icon">👨‍⚕️</span>
+      <div class="sc-title">Tanya Profesi</div>
+      <div class="sc-desc">Dhamir + مَنْ</div>
+    </button>
+    <button class="scenario-btn" id="sc-konfirmasi" onclick="setScenario('konfirmasi')">
+      <span class="sc-icon">✅</span>
+      <div class="sc-title">Konfirmasi</div>
+      <div class="sc-desc">هَلْ + نَعَمْ/لَا</div>
+    </button>
+    <button class="scenario-btn" id="sc-letak" onclick="setScenario('letak')">
+      <span class="sc-icon">📍</span>
+      <div class="sc-title">Letak Benda</div>
+      <div class="sc-desc">Zharful Makān + أَيْنَ</div>
+    </button>
+  </div>
+
+  <div class="chat-box" id="chat-box"></div>
+  <div class="chat-options" id="chat-options"></div>
+</section>
+
+</main>
+
+<script>
+// ============ DATA ============
+
+const kosakata = {
+  sekolah: [
+    {arab:'مَدْرَسَة',latin:'madrasah',arti:'sekolah',icon:'🏫'},
+    {arab:'مَسْجِد',latin:'masjid',arti:'masjid',icon:'🕌'},
+    {arab:'مَكْتَبَة',latin:'maktabah',arti:'perpustakaan',icon:'📚'},
+    {arab:'فَصْل',latin:"fashl",arti:'kelas',icon:'🏛️'},
+    {arab:'مَلْعَب',latin:'mal\'ab',arti:'lapangan',icon:'⚽'},
+    {arab:'سَاحَة',latin:'sahah',arti:'halaman',icon:'🌿'},
+    {arab:'بَوَّابَة',latin:'bawwabah',arti:'gerbang',icon:'🚪'},
+    {arab:'حَمَّام',latin:'hammam',arti:'kamar kecil',icon:'🚽'},
+    {arab:'تِلْمِيذ',latin:'tilmidz',arti:'siswa (lk)',icon:'👦'},
+    {arab:'تِلْمِيذَة',latin:'tilmidzah',arti:'siswi (pr)',icon:'👧'},
+    {arab:'مُدَرِّس',latin:'mudarris',arti:'guru (lk)',icon:'👨‍🏫'},
+    {arab:'مُدَرِّسَة',latin:'mudarrisah',arti:'guru (pr)',icon:'👩‍🏫'},
+  ],
+  profesi: [
+    {arab:'طَبِيب',latin:'thabib',arti:'dokter (lk)',icon:'👨‍⚕️'},
+    {arab:'طَبِيبَة',latin:'thabibah',arti:'dokter (pr)',icon:'👩‍⚕️'},
+    {arab:'فَلَّاح',latin:'fallah',arti:'petani (lk)',icon:'👨‍🌾'},
+    {arab:'فَلَّاحَة',latin:'fallahah',arti:'petani (pr)',icon:'👩‍🌾'},
+    {arab:'تَاجِر',latin:'tajir',arti:'pedagang (lk)',icon:'👨‍💼'},
+    {arab:'تَاجِرَة',latin:'tajirah',arti:'pedagang (pr)',icon:'👩‍💼'},
+    {arab:'مُوَظَّف',latin:'muwadzdzaf',arti:'pegawai (lk)',icon:'👨‍💻'},
+    {arab:'مُوَظَّفَة',latin:'muwadzdzafah',arti:'pegawai (pr)',icon:'👩‍💻'},
+    {arab:'سَائِق',latin:'saiq',arti:'sopir (lk)',icon:'👨‍✈️'},
+    {arab:'سَائِقَة',latin:'saiqah',arti:'sopir (pr)',icon:'👩‍✈️'},
+    {arab:'طَبَّاخ',latin:"tabbakh",arti:'koki (lk)',icon:'👨‍🍳'},
+    {arab:'طَبَّاخَة',latin:"tabbakhah",arti:'koki (pr)',icon:'👩‍🍳'},
+  ],
+  dhamir: [
+    {arab:'أَنَا',latin:'ana',arti:'Saya',icon:'🙋'},
+    {arab:'أَنْتَ',latin:'anta',arti:'Kamu (lk)',icon:'👦'},
+    {arab:'أَنْتِ',latin:'anti',arti:'Kamu (pr)',icon:'👧'},
+    {arab:'هُوَ',latin:'huwa',arti:'Dia (lk)',icon:'👨'},
+    {arab:'هِيَ',latin:'hiya',arti:'Dia (pr)',icon:'👩'},
+    {arab:'نَحْنُ',latin:'nahnu',arti:'Kami/Kita',icon:'👥'},
+  ],
+  rumah: [
+    {arab:'بَيْت',latin:'bait',arti:'rumah',icon:'🏠'},
+    {arab:'غُرْفَة',latin:'ghurfah',arti:'kamar',icon:'🛏️'},
+    {arab:'مَطْبَخ',latin:'mathbakh',arti:'dapur',icon:'🍳'},
+    {arab:'سُلَّم',latin:'sullam',arti:'tangga',icon:'🪜'},
+    {arab:'فِرَاش',latin:'firasy',arti:'kasur',icon:'🛌'},
+    {arab:'وِسَادَة',latin:'wisadah',arti:'bantal',icon:'😴'},
+    {arab:'غِطَاء',latin:'ghitha',arti:'selimut',icon:'🛏️'},
+    {arab:'ثَلَّاجَة',latin:"tsallajah",arti:'kulkas',icon:'🧊'},
+  ],
+  jam: [
+    {arab:'السَّاعَةُ الوَاحِدَة',latin:"as-sa'ah al-wahidah",arti:'Jam 1',icon:'🕐'},
+    {arab:'السَّاعَةُ الثَّانِيَة',latin:"as-sa'ah ats-tsaniyah",arti:'Jam 2',icon:'🕑'},
+    {arab:'السَّاعَةُ الثَّالِثَة',latin:"as-sa'ah ats-tsalitsah",arti:'Jam 3',icon:'🕒'},
+    {arab:'السَّاعَةُ الرَّابِعَة',latin:"as-sa'ah ar-rabi'ah",arti:'Jam 4',icon:'🕓'},
+    {arab:'السَّاعَةُ الخَامِسَة',latin:"as-sa'ah al-khamisah",arti:'Jam 5',icon:'🕔'},
+    {arab:'السَّاعَةُ السَّادِسَة',latin:"as-sa'ah as-sadisah",arti:'Jam 6',icon:'🕕'},
+    {arab:'السَّاعَةُ السَّابِعَة',latin:"as-sa'ah as-sabi'ah",arti:'Jam 7',icon:'🕖'},
+    {arab:'السَّاعَةُ الثَّامِنَة',latin:"as-sa'ah ats-tsaminah",arti:'Jam 8',icon:'🕗'},
+  ],
+  zarf: [
+    {arab:'فِي',latin:'fi',arti:'di dalam',icon:'📦'},
+    {arab:'عَلَى',latin:"'ala",arti:'di atas (menempel)',icon:'⬆️'},
+    {arab:'فَوْقَ',latin:'fauqa',arti:'di atas',icon:'🔝'},
+    {arab:'تَحْتَ',latin:'tahta',arti:'di bawah',icon:'⬇️'},
+    {arab:'أَمَامَ',latin:'amama',arti:'di depan',icon:'➡️'},
+    {arab:'وَرَاءَ',latin:'waraa',arti:'di belakang',icon:'⬅️'},
+    {arab:'جَانِبَ',latin:'janiba',arti:'di samping',icon:'↔️'},
+  ],
+};
+
+const angka = [
+  {n:1,arab:'وَاحِد',latin:'wahid'},
+  {n:2,arab:'اثْنَان',latin:'itsnan'},
+  {n:3,arab:'ثَلَاثَة',latin:"tsalatsah"},
+  {n:4,arab:'أَرْبَعَة',latin:"arba'ah"},
+  {n:5,arab:'خَمْسَة',latin:'khamsah'},
+  {n:6,arab:'سِتَّة',latin:'sittah'},
+  {n:7,arab:'سَبْعَة',latin:"sab'ah"},
+  {n:8,arab:'ثَمَانِيَة',latin:"tsamaniyah"},
+  {n:9,arab:'تِسْعَة',latin:"tis'ah"},
+  {n:10,arab:'عَشَرَة',latin:"'asyarah"},
+  {n:11,arab:'أَحَدَ عَشَر',latin:"ahada 'asyar"},
+  {n:12,arab:'اثْنَا عَشَر',latin:"itsnaa 'asyar"},
+  {n:13,arab:'ثَلَاثَةَ عَشَر',latin:"tsalatsata 'asyar"},
+  {n:14,arab:'أَرْبَعَةَ عَشَر',latin:"arba'ata 'asyar"},
+  {n:15,arab:'خَمْسَةَ عَشَر',latin:"khamsata 'asyar"},
+  {n:16,arab:'سِتَّةَ عَشَر',latin:"sittata 'asyar"},
+  {n:17,arab:'سَبْعَةَ عَشَر',latin:"sab'ata 'asyar"},
+  {n:18,arab:'ثَمَانِيَةَ عَشَر',latin:"tsamaniyata 'asyar"},
+  {n:19,arab:'تِسْعَةَ عَشَر',latin:"tis'ata 'asyar"},
+  {n:20,arab:'عِشْرُون',latin:"'isyrun"},
+];
+
+// ============ NAVIGATION ============
+
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const navMap = {home:0,materi:1,kuis:2,game:3,percakapan:4};
+  document.querySelectorAll('.nav-btn')[navMap[id]]?.classList.add('active');
+  if(id==='materi') buildMaterGrids();
+  if(id==='game') buildTebakGrid();
+  if(id==='percakapan') { setScenario('sekolah'); }
+}
+
+function setTab(prefix, key) {
+  document.querySelectorAll(`[id^="mat-"]`).forEach(el => {
+    if(el.id.startsWith('mat-content-')) el.style.display='none';
+    if(el.id.startsWith('mat-sem') && el.tagName==='BUTTON') el.classList.remove('active');
+  });
+  document.getElementById(`mat-content-${key}`).style.display='';
+  document.getElementById(`mat-${key}`).classList.add('active');
+  buildMaterGrids();
+}
+
+// ============ BUILD KOSAKATA GRIDS ============
+
+function buildKosakataGrid(id, items) {
+  const el = document.getElementById(id);
+  if(!el || el.children.length > 0) return;
+  el.innerHTML = items.map(k => `
+    <div class="kosakata-item" onclick="speak('${k.arab}')">
+      <div style="font-size:1.8rem">${k.icon||'📝'}</div>
+      <div class="arab">${k.arab}</div>
+      <div class="latin">${k.latin}</div>
+      <div class="arti">${k.arti}</div>
+    </div>
+  `).join('');
+}
+
+function buildMaterGrids() {
+  buildKosakataGrid('kosakata-sekolah', kosakata.sekolah);
+  buildKosakataGrid('kosakata-profesi', kosakata.profesi);
+  buildKosakataGrid('dhamir-grid', kosakata.dhamir);
+  buildKosakataGrid('kosakata-rumah', kosakata.rumah);
+  buildKosakataGrid('kosakata-jam', kosakata.jam);
+  buildKosakataGrid('zarfgrid', kosakata.zarf);
+}
+
+// ============ SPEAK ============
+function speak(text) {
+  if('speechSynthesis' in window) {
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'ar-SA';
+    u.rate = 0.8;
+    speechSynthesis.speak(u);
+  }
+}
+
+// ============ KUIS ============
+
+const allQuestions = [
+  // Isim Isyarah
+  {q:'Apa arti dari kata Arab berikut?', arab:'هُنَا', opts:['Di sana','Di sini','Di mana','Di depan'], ans:1, topic:'isyarah'},
+  {q:'Apa arti dari kata Arab berikut?', arab:'هُنَاكَ', opts:['Di sini','Di dalam','Di sana','Di belakang'], ans:2, topic:'isyarah'},
+  {q:'Kalimat yang digunakan untuk menanyakan benda yang DEKAT adalah...', arab:'', opts:['مَا هُنَاكَ؟','مَنْ هُنَا؟','مَا هُنَا؟','أَيْنَ هُنَا؟'], ans:2, topic:'isyarah'},
+  {q:'Kalimat yang benar untuk menjawab "Apa yang ada di sana?" adalah...', arab:'', opts:['هُنَاكَ مَدْرَسَة','هُنَا مَدْرَسَة','مَا هُنَاكَ','مَنْ هُنَا'], ans:0, topic:'isyarah'},
+  {q:'مَا artinya...', arab:'مَا', opts:['Siapa','Di mana','Apa','Apakah'], ans:2, topic:'isyarah'},
+  // Dhamir
+  {q:'Apa arti dhamir berikut?', arab:'أَنَا', opts:['Kamu','Dia','Saya','Kami'], ans:2, topic:'dhamir'},
+  {q:'Apa arti dhamir berikut?', arab:'هُوَ', opts:['Dia (lk)','Dia (pr)','Saya','Kamu (lk)'], ans:0, topic:'dhamir'},
+  {q:'Dhamir yang digunakan untuk "Kamu perempuan" adalah...', arab:'', opts:['أَنَا','أَنْتَ','أَنْتِ','هُوَ'], ans:2, topic:'dhamir'},
+  {q:'Terjemahan dari "Dia seorang guru (pr)" adalah...', arab:'', opts:['هُوَ مُدَرِّس','هِيَ مُدَرِّسَة','أَنَا مُدَرِّسَة','أَنْتِ مُدَرِّسَة'], ans:1, topic:'dhamir'},
+  {q:'مَنْ digunakan untuk menanyakan...', arab:'مَنْ', opts:['Benda','Tempat','Orang','Waktu'], ans:2, topic:'dhamir'},
+  // هَلْ
+  {q:'هَلْ artinya...', arab:'هَلْ', opts:['Siapa','Apakah','Di mana','Apa'], ans:1, topic:'hal'},
+  {q:'Jawaban "Ya" dalam bahasa Arab adalah...', arab:'', opts:['لَا','نَعَمْ','هَلْ','مَنْ'], ans:1, topic:'hal'},
+  {q:'Kalimat yang benar untuk bertanya Apakah dia guru (lk) adalah...', arab:'', opts:['هَلْ هُوَ مُدَرِّس؟','مَنْ هُوَ مُدَرِّس؟','هَلْ هِيَ مُدَرِّس؟','أَيْنَ هُوَ مُدَرِّس؟'], ans:0, topic:'hal'},
+  {q:'Arti dari كalimat berikut adalah?', arab:'هَلْ هِيَ طَبِيبَة؟', opts:['Siapa dia dokter?','Di mana dokter?','Apakah dia dokter perempuan?','Dia seorang dokter'], ans:2, topic:'hal'},
+  // Zarf
+  {q:'فِي artinya...', arab:'فِي', opts:['Di atas','Di dalam','Di depan','Di belakang'], ans:1, topic:'zarf'},
+  {q:'تَحْتَ artinya...', arab:'تَحْتَ', opts:['Di samping','Di atas','Di dalam','Di bawah'], ans:3, topic:'zarf'},
+  {q:'أَيْنَ digunakan untuk menanyakan...', arab:'أَيْنَ', opts:['Siapa','Apa','Di mana','Apakah'], ans:2, topic:'zarf'},
+  {q:'Terjemahan "Pena di atas meja" adalah...', arab:'', opts:['الْقَلَمُ فَوْقَ الْمَكْتَب','الْقَلَمُ تَحْتَ الْمَكْتَب','الْكِتَابُ فِي الْحَقِيبَة','الْمَكْتَبُ أَمَامَ الْقَلَم'], ans:0, topic:'zarf'},
+  // Jam
+  {q:'كَمِ السَّاعَةُ الآن؟ artinya...', arab:'كَمِ السَّاعَةُ الآن؟', opts:['Di mana jam','Siapa yang pegang jam','Jam berapa sekarang','Apakah sekarang pagi'], ans:2, topic:'jam'},
+  {q:'تَمَامًا artinya...', arab:'تَمَامًا', opts:['Setengah','Seperempat','Kurang','Tepat'], ans:3, topic:'jam'},
+  {q:'الرُّبُع artinya...', arab:'الرُّبُع', opts:['Setengah','Seperempat','Menit','Tepat'], ans:1, topic:'jam'},
+  {q:'"Jam tiga tepat" dalam bahasa Arab adalah...', arab:'', opts:['الآن السَّاعَةُ الثَّالِثَةُ تَمَامًا','الآن السَّاعَةُ الثَّانِيَةُ تَمَامًا','الآن السَّاعَةُ الرَّابِعَة','الآن السَّاعَةُ الخَامِسَة تَمَامًا'], ans:0, topic:'jam'},
+  {q:'إِلَّا digunakan untuk menyebut jam...', arab:'إِلَّا', opts:['Tepat','Lewat','Kurang','Sekarang'], ans:2, topic:'jam'},
+];
+
+let currentKuisType = 'mix';
+let kuisQuestions = [];
+let kuisIdx = 0;
+let kuisScore = 0;
+
+function setKuisType(type) {
+  currentKuisType = type;
+  document.querySelectorAll('.select-pill').forEach(p => p.classList.remove('active'));
+  document.getElementById('kuis-'+type).classList.add('active');
+  document.getElementById('kuis-start').style.display='';
+  document.getElementById('kuis-playing').style.display='none';
+  document.getElementById('kuis-result').classList.remove('show');
+}
+
+function startKuis(type) {
+  showSection('kuis');
+  setKuisType(type||'mix');
+}
+
+function startKuisGame() {
+  let pool = currentKuisType==='mix' ? allQuestions : allQuestions.filter(q=>q.topic===currentKuisType);
+  if(pool.length < 10) {
+    // repeat until 10
+    while(pool.length < 10) pool = [...pool, ...pool];
+  }
+  kuisQuestions = shuffle([...pool]).slice(0,10);
+  kuisIdx = 0;
+  kuisScore = 0;
+  document.getElementById('kuis-score').textContent = 0;
+  document.getElementById('kuis-start').style.display='none';
+  document.getElementById('kuis-result').classList.remove('show');
+  document.getElementById('kuis-playing').style.display='';
+  renderKuisQ();
+}
+
+function renderKuisQ() {
+  const q = kuisQuestions[kuisIdx];
+  document.getElementById('kuis-qnum').textContent = `Soal ${kuisIdx+1} dari 10`;
+  document.getElementById('kuis-question').textContent = q.q;
+  const arabEl = document.getElementById('kuis-arab');
+  if(q.arab) { arabEl.textContent = q.arab; arabEl.style.display=''; }
+  else arabEl.style.display='none';
+
+  const pct = (kuisIdx/10)*100;
+  document.getElementById('kuis-progfill').style.width = pct+'%';
+  document.getElementById('kuis-progtext').textContent = `${kuisIdx}/10`;
+
+  document.getElementById('kuis-feedback').className='quiz-feedback';
+  document.getElementById('kuis-next').className='btn-next';
+
+  const opts = document.getElementById('kuis-options');
+  opts.innerHTML = q.opts.map((o,i) => `
+    <button class="quiz-opt" onclick="answerKuis(${i})" id="kuis-opt-${i}">${o}</button>
+  `).join('');
+}
+
+function answerKuis(idx) {
+  const q = kuisQuestions[kuisIdx];
+  document.querySelectorAll('.quiz-opt').forEach(b => b.disabled=true);
+  const fb = document.getElementById('kuis-feedback');
+  if(idx === q.ans) {
+    document.getElementById(`kuis-opt-${idx}`).classList.add('correct');
+    kuisScore++;
+    document.getElementById('kuis-score').textContent = kuisScore;
+    fb.textContent = '✅ Betul sekali! Keren!';
+    fb.className = 'quiz-feedback correct show';
+    speak(q.opts[idx]);
+  } else {
+    document.getElementById(`kuis-opt-${idx}`).classList.add('wrong');
+    document.getElementById(`kuis-opt-${q.ans}`).classList.add('correct');
+    fb.textContent = `❌ Salah. Jawaban benar: "${q.opts[q.ans]}"`;
+    fb.className = 'quiz-feedback wrong show';
+  }
+  document.getElementById('kuis-next').className='btn-next show';
+}
+
+function nextKuisQ() {
+  kuisIdx++;
+  if(kuisIdx >= 10) showKuisResult();
+  else renderKuisQ();
+}
+
+function showKuisResult() {
+  document.getElementById('kuis-playing').style.display='none';
+  const res = document.getElementById('kuis-result');
+  res.classList.add('show');
+  document.getElementById('res-score').textContent = kuisScore;
+  const emoji = kuisScore>=9?'🏆':kuisScore>=7?'🌟':kuisScore>=5?'😊':'💪';
+  document.getElementById('res-emoji').textContent = emoji;
+  const msgs = ['Terus belajar ya! 💪','Bagus, coba lagi untuk lebih baik!','Pintar! Hampir sempurna!','Luar biasa! Nilai sangat bagus!','SEMPURNA! Kamu jenius! 🎉'];
+  document.getElementById('res-msg').textContent = msgs[Math.min(Math.floor(kuisScore/2.5),4)];
+  const stars = '⭐'.repeat(Math.round(kuisScore/2));
+  document.getElementById('res-stars').textContent = stars;
+}
+
+function restartKuis() {
+  document.getElementById('kuis-result').classList.remove('show');
+  document.getElementById('kuis-start').style.display='';
+}
+
+// ============ TEBAK GAMBAR ============
+
+const tebakData = [
+  ...kosakata.sekolah.slice(0,8).map(k=>({...k})),
+  ...kosakata.profesi.slice(0,6).map(k=>({...k})),
+];
+
+function buildTebakGrid() {
+  const grid = document.getElementById('tebak-grid');
+  if(!grid) return;
+  const items = shuffle([...tebakData]).slice(0,12);
+  grid.innerHTML = items.map((item,i) => `
+    <div class="tebak-card" onclick="tebakClick(this,'${item.arti}')">
+      <span class="tebak-icon">${item.icon}</span>
+      <div class="tebak-arab">${item.arab}</div>
+      <div class="tebak-arti">${item.arti}</div>
+    </div>
+  `).join('');
+}
+
+function tebakClick(el, arti) {
+  el.classList.toggle('correct');
+  el.querySelector('.tebak-arti').style.opacity = el.classList.contains('correct') ? '1' : '';
+  speak(el.querySelector('.tebak-arab').textContent);
+}
+
+// ============ GAME ANGKA ============
+
+let angkaIdx = 0;
+let angkaScore = 0;
+let angkaSoal = 0;
+let angkaQ = [];
+
+function buildAngkaGame() {
+  angkaQ = shuffle([...angka]).slice(0,10);
+  angkaIdx = 0; angkaScore = 0; angkaSoal = 0;
+  nextAngka();
+}
+
+function nextAngka() {
+  if(angkaSoal >= 10) {
+    document.getElementById('angka-options').innerHTML = `<div style="grid-column:1/-1;text-align:center">
+      <div class="confetti-msg">🎉 Skor: ${angkaScore}/10</div>
+      <button class="btn-restart" style="margin-top:12px" onclick="buildAngkaGame()">Main Lagi</button>
+    </div>`;
+    document.getElementById('angka-num').textContent = '🏆';
+    return;
+  }
+  const correct = angkaQ[angkaSoal];
+  document.getElementById('angka-num').textContent = correct.n;
+  document.getElementById('angka-soal').textContent = angkaSoal+1;
+  document.getElementById('angka-feedback').className='quiz-feedback';
+
+  // 3 wrong options
+  const wrongs = shuffle(angka.filter(a=>a.n!==correct.n)).slice(0,3);
+  const all = shuffle([correct, ...wrongs]);
+
+  document.getElementById('angka-options').innerHTML = all.map((a,i) => `
+    <button class="angka-opt" onclick="answerAngka(this,${a.n===correct.n})">
+      <span class="opt-arab">${a.arab}</span>
+      <span class="opt-latin">${a.latin}</span>
+    </button>
+  `).join('');
+}
+
+function answerAngka(el, correct) {
+  document.querySelectorAll('.angka-opt').forEach(b => b.disabled=true);
+  const fb = document.getElementById('angka-feedback');
+  if(correct) {
+    el.classList.add('correct');
+    angkaScore++;
+    document.getElementById('angka-score').textContent = angkaScore;
+    fb.textContent = '✅ Betul!'; fb.className='quiz-feedback correct show';
+    speak(el.querySelector('.opt-arab').textContent);
+  } else {
+    el.classList.add('wrong');
+    fb.textContent = '❌ Salah!'; fb.className='quiz-feedback wrong show';
+  }
+  angkaSoal++;
+  setTimeout(nextAngka, 1200);
+}
+
+// ============ MEMORY MATCH ============
+
+const memData = [
+  {arab:'مَدْرَسَة',arti:'sekolah',icon:'🏫'},
+  {arab:'مَسْجِد',arti:'masjid',icon:'🕌'},
+  {arab:'مَكْتَبَة',arti:'perpustakaan',icon:'📚'},
+  {arab:'طَبِيب',arti:'dokter',icon:'👨‍⚕️'},
+  {arab:'فَلَّاح',arti:'petani',icon:'👨‍🌾'},
+  {arab:'هُنَا',arti:'di sini',icon:'👈'},
+];
+
+let memFlipped = [];
+let memMatched = 0;
+let memMoves = 0;
+let memLocked = false;
+
+function buildMemoryGrid() {
+  memFlipped = []; memMatched = 0; memMoves = 0; memLocked = false;
+  document.getElementById('mem-moves').textContent = 0;
+  document.getElementById('mem-pairs').textContent = 0;
+  document.getElementById('mem-result').classList.remove('show');
+
+  // create pairs: arab card + arti card
+  let cards = [];
+  memData.forEach((d,i) => {
+    cards.push({id:`a${i}`,pair:i,type:'arab',arab:d.arab,label:d.arab,icon:d.icon});
+    cards.push({id:`b${i}`,pair:i,type:'arti',arab:d.arab,label:d.arti,icon:d.icon});
+  });
+  cards = shuffle(cards);
+
+  document.getElementById('memory-grid').innerHTML = cards.map(c => `
+    <div class="mem-card" id="mc-${c.id}" data-pair="${c.pair}" data-type="${c.type}" data-arab="${c.arab}" onclick="flipCard(this)">
+      <div class="mem-card-inner">
+        <div class="mem-front">❓</div>
+        <div class="mem-back">
+          <div class="mem-arab">${c.type==='arab' ? c.label : c.icon}</div>
+          <div class="mem-arti">${c.type==='arab' ? '' : c.label}</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function flipCard(el) {
+  if(memLocked || el.classList.contains('flipped') || el.classList.contains('matched')) return;
+  el.classList.add('flipped');
+  speak(el.dataset.arab);
+  memFlipped.push(el);
+  if(memFlipped.length===2) {
+    memMoves++;
+    document.getElementById('mem-moves').textContent = memMoves;
+    memLocked = true;
+    const [a,b] = memFlipped;
+    if(a.dataset.pair===b.dataset.pair && a.dataset.type!==b.dataset.type) {
+      a.classList.add('matched'); b.classList.add('matched');
+      memMatched++;
+      document.getElementById('mem-pairs').textContent = memMatched;
+      memFlipped = []; memLocked = false;
+      if(memMatched===6) {
+        setTimeout(()=>{
+          document.getElementById('mem-result').classList.add('show');
+          document.getElementById('mem-result-msg').textContent = `Selesai dalam ${memMoves} langkah! ${memMoves<=12?'Wow luar biasa! 🌟':'Bagus! Terus berlatih!'}`;
+        }, 600);
+      }
+    } else {
+      setTimeout(()=>{
+        a.classList.remove('flipped');
+        b.classList.remove('flipped');
+        memFlipped = []; memLocked = false;
+      }, 1000);
+    }
+  }
+}
+
+// ============ GAME SHOW ============
+
+function showGame(g) {
+  ['tebak','angka','memory'].forEach(n=>{
+    document.getElementById(`game-content-${n}`).style.display='none';
+    document.getElementById(`game-${n}`).classList.remove('active');
+  });
+  document.getElementById(`game-content-${g}`).style.display='';
+  document.getElementById(`game-${g}`).classList.add('active');
+  if(g==='angka') buildAngkaGame();
+  if(g==='memory') buildMemoryGrid();
+  if(g==='tebak') buildTebakGrid();
+}
+
+// ============ PERCAKAPAN ============
+
+const scenarios = {
+  sekolah: {
+    title: 'Di Sekolah',
+    steps: [
+      { speaker:'robot', arab:'مَا هُنَا؟', arti:'Apa yang ada di sini?' },
+      { speaker:'user_pick', options:[
+        { arab:'هُنَا مَكْتَبَة', arti:'Di sini ada perpustakaan', next:1 },
+        { arab:'هُنَا مَسْجِد', arti:'Di sini ada masjid', next:1 },
+        { arab:'هُنَا فَصْل', arti:'Di sini ada kelas', next:1 },
+      ]},
+      { speaker:'robot', arab:'مَا هُنَاكَ؟', arti:'Apa yang ada di sana?' },
+      { speaker:'user_pick', options:[
+        { arab:'هُنَاكَ مَلْعَب', arti:'Di sana ada lapangan', next:3 },
+        { arab:'هُنَاكَ حَمَّام', arti:'Di sana ada kamar kecil', next:3 },
+        { arab:'هُنَاكَ سَاحَة', arti:'Di sana ada halaman', next:3 },
+      ]},
+      { speaker:'robot', arab:'جَيِّد جِدًّا! 🌟', arti:'Bagus sekali!' },
+    ]
+  },
+  profesi: {
+    title: 'Tanya Profesi',
+    steps: [
+      { speaker:'robot', arab:'مَنْ أَنْتَ؟', arti:'Siapa kamu?' },
+      { speaker:'user_pick', options:[
+        { arab:'أَنَا طَبِيب', arti:'Saya seorang dokter', next:1 },
+        { arab:'أَنَا مُدَرِّس', arti:'Saya seorang guru', next:1 },
+        { arab:'أَنَا تِلْمِيذ', arti:'Saya seorang siswa', next:1 },
+      ]},
+      { speaker:'robot', arab:'مَنْ هِيَ؟', arti:'Siapa dia (perempuan)?' },
+      { speaker:'user_pick', options:[
+        { arab:'هِيَ طَبِيبَة', arti:'Dia seorang dokter', next:3 },
+        { arab:'هِيَ مُدَرِّسَة', arti:'Dia seorang guru', next:3 },
+        { arab:'هِيَ تَاجِرَة', arti:'Dia seorang pedagang', next:3 },
+      ]},
+      { speaker:'robot', arab:'أَحْسَنْت! 👏', arti:'Hebat!' },
+    ]
+  },
+  konfirmasi: {
+    title: 'Konfirmasi هَلْ',
+    steps: [
+      { speaker:'robot', arab:'هَلْ أَنْتَ تِلْمِيذ؟', arti:'Apakah kamu seorang siswa?' },
+      { speaker:'user_pick', options:[
+        { arab:'نَعَمْ، أَنَا تِلْمِيذ', arti:'Ya, saya seorang siswa', next:1 },
+        { arab:'لَا، أَنَا مُدَرِّس', arti:'Tidak, saya seorang guru', next:1 },
+      ]},
+      { speaker:'robot', arab:'هَلْ هُوَ طَبِيب؟', arti:'Apakah dia seorang dokter?' },
+      { speaker:'user_pick', options:[
+        { arab:'نَعَمْ، هُوَ طَبِيب', arti:'Ya, dia seorang dokter', next:3 },
+        { arab:'لَا، هُوَ فَلَّاح', arti:'Tidak, dia seorang petani', next:3 },
+      ]},
+      { speaker:'robot', arab:'مَمْتَاز! 🌟', arti:'Luar biasa!' },
+    ]
+  },
+  letak: {
+    title: 'Letak Benda',
+    steps: [
+      { speaker:'robot', arab:'أَيْنَ الْكِتَاب؟', arti:'Di mana buku?' },
+      { speaker:'user_pick', options:[
+        { arab:'الْكِتَابُ عَلَى الْمَكْتَب', arti:'Buku di atas meja', next:1 },
+        { arab:'الْكِتَابُ فِي الْحَقِيبَة', arti:'Buku di dalam tas', next:1 },
+        { arab:'الْكِتَابُ تَحْتَ الْكُرْسِي', arti:'Buku di bawah kursi', next:1 },
+      ]},
+      { speaker:'robot', arab:'أَيْنَ الْقَلَم؟', arti:'Di mana pena?' },
+      { speaker:'user_pick', options:[
+        { arab:'الْقَلَمُ فَوْقَ الْمَكْتَب', arti:'Pena di atas meja', next:3 },
+        { arab:'الْقَلَمُ أَمَامَ الْكِتَاب', arti:'Pena di depan buku', next:3 },
+        { arab:'الْقَلَمُ جَانِبَ الْكِتَاب', arti:'Pena di samping buku', next:3 },
+      ]},
+      { speaker:'robot', arab:'رَائِع! 🎉', arti:'Keren sekali!' },
+    ]
+  },
+};
+
+let currentScenario = 'sekolah';
+let chatStepIdx = 0;
+
+function setScenario(name) {
+  currentScenario = name;
+  chatStepIdx = 0;
+  document.querySelectorAll('.scenario-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(`sc-${name}`).classList.add('active');
+  document.getElementById('chat-box').innerHTML='';
+  document.getElementById('chat-options').innerHTML='';
+  runChatStep();
+}
+
+function runChatStep() {
+  const sc = scenarios[currentScenario];
+  if(chatStepIdx >= sc.steps.length) return;
+  const step = sc.steps[chatStepIdx];
+
+  if(step.speaker==='robot') {
+    addChatMsg('robot', step.arab, step.arti);
+    chatStepIdx++;
+    setTimeout(runChatStep, 600);
+  } else if(step.speaker==='user_pick') {
+    showChatOptions(step.options);
+  }
+}
+
+function addChatMsg(who, arab, arti) {
+  const box = document.getElementById('chat-box');
+  const div = document.createElement('div');
+  div.className = `chat-msg ${who==='robot'?'':'user'}`;
+  div.innerHTML = `
+    <div class="chat-avatar ${who==='robot'?'robot':'user-av'}">${who==='robot'?'🤖':'😊'}</div>
+    <div class="chat-bubble">
+      <div class="bubble-arab">${arab}</div>
+      <div class="bubble-latin">${arti}</div>
+    </div>
+  `;
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+  if(who==='robot') speak(arab);
+}
+
+function showChatOptions(opts) {
+  const co = document.getElementById('chat-options');
+  co.innerHTML = opts.map((o,i) => `
+    <button class="chat-option" onclick="pickChatOpt(${i})">
+      <span class="opt-arab">${o.arab}</span>
+      <span class="opt-arti">${o.arti}</span>
+    </button>
+  `).join('');
+}
+
+function pickChatOpt(i) {
+  const sc = scenarios[currentScenario];
+  const step = sc.steps[chatStepIdx];
+  const opt = step.options[i];
+  document.getElementById('chat-options').innerHTML = '';
+  addChatMsg('user', opt.arab, opt.arti);
+  chatStepIdx = opt.next + 1;
+  setTimeout(runChatStep, 700);
+}
+
+// ============ UTILS ============
+
+function shuffle(arr) {
+  for(let i=arr.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]]=[arr[j],arr[i]];
+  }
+  return arr;
+}
+
+// ============ INIT ============
+buildMaterGrids();
+buildTebakGrid();
+</script>
+</body>
+</html>
